@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Parking — Smart Parking Management System</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:"DM Sans",sans-serif;background:#f4f7f4;color:#17221b}button,input,select{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}
+:root{--g:#2f7552;--g2:#8ee0ad;--dark:#13231a;--soft:#e5f2e9;--muted:#6b786f;--line:#dfe7e1;--red:#d96370;--yellow:#cda94f}
+.hidden{display:none!important}.landing{min-height:100vh}.nav{position:fixed;z-index:50;top:16px;left:50%;transform:translateX(-50%);width:min(1160px,94%);height:62px;padding:0 18px;border:1px solid #ffffffaa;background:#ffffffdf;backdrop-filter:blur(18px);border-radius:18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 12px 40px #17332613}.logo{font:800 18px Manrope;letter-spacing:-.8px}.logo span{color:var(--g)}.navlinks{display:flex;gap:24px;font-size:12px;color:#65736a}.navlinks a:hover{color:var(--g)}.nav button{background:var(--dark);color:white;border:0;border-radius:10px;padding:11px 16px;font-weight:700}
+.hero{height:100vh;min-height:680px;display:grid;place-items:center;text-align:center;color:white;position:relative;overflow:hidden}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(#06110a55,#06110ab5),url("https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=2000&q=88") center/cover;animation:zoom 14s ease-in-out infinite alternate}@keyframes zoom{to{transform:scale(1.08)}}.hero>*{position:relative;z-index:1}.hero .pill{display:inline-block;border:1px solid #ffffff40;background:#ffffff12;padding:8px 13px;border-radius:99px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase}.hero h1{font:800 clamp(50px,7vw,92px)/.95 Manrope;letter-spacing:-5px;margin:22px 0}.hero h1 span{color:#bcebcf}.hero p{max-width:650px;margin:auto;line-height:1.8;color:#e4ebe6}.heroBtns{margin-top:28px}.btn{border:0;border-radius:11px;padding:13px 18px;background:var(--g2);color:#0d1911;font-weight:700}.ghost{background:#ffffff12;color:white;border:1px solid #ffffff2c;margin-left:8px}.scroll{margin-top:42px;font-size:10px;letter-spacing:2px;opacity:.75}
+.story{padding:110px 0}.container{width:min(1120px,92%);margin:auto}.center{text-align:center}.eyebrow{color:var(--g);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.story h2,.auth h2{font:800 clamp(34px,5vw,54px) Manrope;letter-spacing:-2.5px;margin:12px 0}.introText{color:var(--muted);line-height:1.8;max-width:650px;margin:auto}.scene{min-height:680px;display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}.scene.rev .pic{order:2}.scene.rev .copy{order:1}.pic{height:520px;border-radius:30px;overflow:hidden;box-shadow:0 30px 70px #17332620}.pic img{width:100%;height:100%;object-fit:cover;transition:.8s}.scene:hover img{transform:scale(1.035)}.copy .n{font-size:11px;color:#91a098;font-weight:800}.copy h3{font:800 clamp(34px,4vw,54px)/1.03 Manrope;letter-spacing:-2.4px;margin:12px 0 20px}.copy p{color:var(--muted);line-height:1.9}.quote{margin-top:22px;border-left:2px solid #8ecaa5;padding-left:14px;color:#365443;font-weight:600;font-size:13px}
+.auth{display:grid;grid-template-columns:1fr 1fr;max-width:1050px;margin:40px auto 120px;border-radius:30px;overflow:hidden;box-shadow:0 30px 80px #17332620}.authLeft{padding:52px;background:linear-gradient(145deg,#173c29,#244f37);color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-height:560px}.authLeft h2{color:white}.authLeft p{color:#c8d8ce;line-height:1.8;max-width:420px}.status{padding:16px;border:1px solid #ffffff1c;background:#ffffff0b;border-radius:15px;font-size:11px}.status b{color:#a9e8bd}.authRight{padding:52px;background:#fff}.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:28px}.tab{padding-bottom:12px;color:#7a867f;font-weight:700;cursor:pointer}.tab.active{color:var(--dark);border-bottom:2px solid var(--g)}.authRight h3{font:800 30px Manrope;margin:0 0 8px}.authRight>p{font-size:13px;color:#78847c}.field{margin:13px 0}.field label{display:block;font-size:10px;font-weight:800;color:#526058;margin-bottom:7px}.field input,.field select{width:100%;padding:13px;border:1px solid #d9e2dc;border-radius:10px;outline:0;background:white}.submit{width:100%;padding:14px;border:0;border-radius:10px;background:var(--dark);color:#fff;font-weight:700;margin-top:8px}
+.app{display:none;min-height:100vh;background:#f4f7f4}.app.active{display:block}.appbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4%;position:sticky;top:0;z-index:30}.appbrand{font:800 19px Manrope}.appbrand span{color:var(--g)}.user{display:flex;align-items:center;gap:10px}.avatar{width:34px;height:34px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--g);font-weight:800}.appLayout{display:grid;grid-template-columns:235px 1fr;min-height:calc(100vh - 76px)}.side{background:#122019;color:#dbe6df;padding:22px 14px}.side small{display:block;color:#718178;font-size:9px;letter-spacing:1.5px;margin:14px 11px 8px}.side button{width:100%;text-align:left;padding:12px 12px;border:0;background:transparent;color:#aebdb4;border-radius:9px;margin:2px 0;font-size:12px}.side button:hover,.side button.active{background:#ffffff0c;color:#9ce5b4}.content{padding:35px 4%;overflow:hidden}.page{display:none;animation:fade .35s ease}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.pageTitle{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:25px}.pageTitle h1{font:800 34px Manrope;letter-spacing:-1.5px;margin:5px 0}.pageTitle p{margin:0;color:var(--muted);font-size:12px}.primary{background:var(--g);color:#fff;border:0;border-radius:9px;padding:11px 15px;font-weight:700}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.metric{padding:20px;background:#fff;border:1px solid var(--line);border-radius:17px}.metric small{font-size:9px;color:#829087}.metric strong{display:block;font:800 28px Manrope;margin:10px 0 3px}.green{color:var(--g)}.red{color:var(--red)}.yellow{color:var(--yellow)}.gridMain{display:grid;grid-template-columns:1.4fr .8fr;gap:14px;margin-top:14px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}.panel h3{font:700 16px Manrope;margin:0 0 18px}.parking{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}.slot{height:67px;border-radius:11px;display:grid;place-items:center;font-size:10px;font-weight:800;border:1px solid;cursor:pointer;transition:.2s}.slot:hover{transform:translateY(-3px)}.free{color:#2e8156;background:#edf8f1;border-color:#b9ddc6}.busy{color:#d55e6a;background:#fff0f2;border-color:#f0c0c7}.res{color:#ad8a30;background:#fff8df;border-color:#e9d998}.booking{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid #edf0ed;font-size:11px}.badge{font-size:8px;padding:5px 7px;border-radius:99px;background:#e4f3e9;color:#2f7552;height:max-content}.searchbar{display:flex;gap:9px;margin-bottom:15px}.searchbar input,.searchbar select{flex:1;padding:13px;border:1px solid var(--line);background:white;border-radius:10px;outline:0}.locationCards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.locCard{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden}.locCard img{width:100%;height:150px;object-fit:cover}.locCard .body{padding:16px}.locCard h3{font:700 15px Manrope;margin:0 0 5px}.locCard p{font-size:11px;color:var(--muted);margin:0 0 12px}.row{display:flex;justify-content:space-between;align-items:center}.smallbtn{border:0;background:var(--dark);color:#fff;border-radius:8px;padding:8px 11px;font-size:10px;font-weight:700}.bookingTable{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden}.bookingTable th,.bookingTable td{text-align:left;padding:15px;border-bottom:1px solid #edf0ed;font-size:11px}.bookingTable th{font-size:9px;color:#829087}.profile{display:grid;grid-template-columns:.7fr 1.3fr;gap:15px}.profileCard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px}.profileBig{width:75px;height:75px;border-radius:50%;background:var(--soft);color:var(--g);display:grid;place-items:center;font:800 25px Manrope;margin-bottom:15px}.toggle{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid #edf0ed;font-size:12px}.switch{width:38px;height:21px;background:#8dd9a8;border-radius:99px;position:relative}.switch:after{content:"";position:absolute;width:17px;height:17px;background:#fff;border-radius:50%;right:2px;top:2px}.helpGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.help{background:#fff;border:1px solid var(--line);padding:22px;border-radius:17px}.help h3{font:700 15px Manrope}.help p{font-size:11px;color:var(--muted);line-height:1.7}.ai{position:fixed;right:25px;bottom:25px;width:55px;height:55px;border:0;border-radius:50%;background:var(--dark);color:#b7eaca;font-size:20px;box-shadow:0 15px 40px #0004;z-index:60}.chat{display:none;position:fixed;right:25px;bottom:90px;width:300px;background:white;border-radius:17px;box-shadow:0 25px 70px #0004;z-index:60;overflow:hidden}.chat.open{display:block}.chatHead{background:var(--dark);color:white;padding:15px;font-weight:700}.chatBody{padding:17px;font-size:12px;color:var(--muted);line-height:1.7}.chatInput{margin:0 15px 15px;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:11px;color:#89938d}
+footer{padding:35px;text-align:center;font-size:11px;color:#758078;border-top:1px solid var(--line)}
+@media(max-width:850px){.navlinks{display:none}.scene,.auth,.profile,.gridMain,.appLayout{grid-template-columns:1fr}.scene.rev .pic,.scene.rev .copy{order:initial}.appLayout{min-height:auto}.side{display:flex;overflow:auto;gap:5px}.side small{display:none}.side button{white-space:nowrap;width:auto}.grid4{grid-template-columns:1fr 1fr}.locationCards,.helpGrid{grid-template-columns:1fr}.parking{grid-template-columns:repeat(3,1fr)}}@media(max-width:500px){.grid4{grid-template-columns:1fr}.hero h1{letter-spacing:-2px}.authLeft,.authRight{padding:32px}.content{padding:25px 4%}}
+
+/* ===== PREMIUM MOTION SYSTEM ===== */
+body{overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;background:radial-gradient(circle at 20% 10%,#b9e8c722,transparent 28%),radial-gradient(circle at 85% 70%,#8bc8a622,transparent 25%);mix-blend-mode:multiply;opacity:.45}
+@keyframes floatSoft{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 #8ee0ad00}50%{box-shadow:0 0 0 10px #8ee0ad12}}
+@keyframes drift{0%{transform:translate3d(-1%,0,0) scale(1)}100%{transform:translate3d(1%, -1%,0) scale(1.035)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(45px)}to{opacity:1;transform:none}}
+@keyframes slideLeft{from{opacity:0;transform:translateX(45px)}to{opacity:1;transform:none}}
+@keyframes slideRight{from{opacity:0;transform:translateX(-45px)}to{opacity:1;transform:none}}
+@keyframes shimmer{0%{background-position:-300% 0}100%{background-position:300% 0}}
+@keyframes orbit{from{transform:rotate(0deg) translateX(4px) rotate(0deg)}to{transform:rotate(360deg) translateX(4px) rotate(-360deg)}}
+@keyframes statusBlink{50%{opacity:.4}}
+.hero:before{animation:drift 12s ease-in-out infinite alternate!important}
+.hero .pill{animation:floatSoft 4s ease-in-out infinite}
+.hero h1{animation:slideUp .9s cubic-bezier(.2,.8,.2,1) both}
+.hero p{animation:slideUp .9s .12s cubic-bezier(.2,.8,.2,1) both}
+.heroBtns{animation:slideUp .9s .22s cubic-bezier(.2,.8,.2,1) both}
+.scroll{animation:floatSoft 2.4s ease-in-out infinite}
+.nav{transition:.35s}
+.nav:hover{box-shadow:0 18px 55px #17332622}
+.scene{opacity:0;transform:translateY(65px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.scene.visible{opacity:1;transform:none}
+.scene .pic{transform:scale(.94);transition:transform 1.1s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.scene.visible .pic{transform:scale(1)}
+.scene .copy{opacity:0;transform:translateX(35px);transition:.8s .18s}
+.scene.rev .copy{transform:translateX(-35px)}
+.scene.visible .copy{opacity:1;transform:none}
+.scene .pic:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,#ffffff1c 45%,transparent 70%);background-size:250% 100%;transform:translateX(-100%);transition:transform 1.2s}
+.scene.visible .pic:after{transform:translateX(100%)}
+.scene .pic{position:relative}
+.locationCards .locCard,.helpGrid .help,.metric,.panel,.profileCard{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.locationCards .locCard:hover,.helpGrid .help:hover,.metric:hover,.panel:hover,.profileCard:hover{transform:translateY(-6px);box-shadow:0 18px 45px #17332612;border-color:#bdd8c6}
+.primary,.smallbtn,.submit,.nav button,.btn{transition:transform .2s ease,box-shadow .25s,background .25s}
+.primary:hover,.smallbtn:hover,.submit:hover,.nav button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 10px 25px #17332622}
+.slot{position:relative;overflow:hidden}
+.slot:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent,#ffffff55,transparent);transform:translateX(-130%);transition:.55s}
+.slot:hover:before{transform:translateX(130%)}
+.free{animation:pulseGlow 3s infinite}
+.green{animation:statusBlink 2.4s infinite}
+.appbar{box-shadow:0 5px 25px #17332608}
+.side button{transition:.25s}
+.side button:hover{transform:translateX(4px)}
+.page.active .pageTitle{animation:slideUp .5s both}
+.page.active .metric:nth-child(1){animation:slideUp .45s .05s both}
+.page.active .metric:nth-child(2){animation:slideUp .45s .1s both}
+.page.active .metric:nth-child(3){animation:slideUp .45s .15s both}
+.page.active .metric:nth-child(4){animation:slideUp .45s .2s both}
+.ai{animation:floatSoft 3.5s ease-in-out infinite,pulseGlow 3s infinite}
+.ai:hover{transform:scale(1.08)}
+.status b{animation:statusBlink 2s infinite}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.scene{opacity:1;transform:none}.scene .copy{opacity:1;transform:none}.scene .pic{transform:none}}
+<style>#scrollProgress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#2f7552,#8ee0ad,#c6edb8);z-index:200;box-shadow:0 0 14px #8ee0ad;transition:width .08s linear}
+/* ===== V2 POLISHED APP EXPERIENCE ===== */
+:root{--ink:#14231a;--paper:#f6f8f5;--card:#ffffff;--line:#e2e9e3;--muted2:#738078;--accent:#397a58;--accent2:#a9e5bd}
+.app{background:
+ radial-gradient(circle at 90% 0%,#dff1e5 0,transparent 28%),
+ radial-gradient(circle at 0% 80%,#eaf3ec 0,transparent 25%),
+ #f5f7f5}
+.appbar{height:82px;padding:0 clamp(18px,4vw,58px);background:#ffffffdd;backdrop-filter:blur(18px);border-bottom:1px solid #dce6df}
+.appbrand{font-size:21px;letter-spacing:-1px}
+.appbrand:after{content:"SMART PARKING";display:block;font:700 7px "DM Sans";letter-spacing:2px;color:#8a968e;margin-top:2px}
+.user{padding:7px 8px 7px 13px;border:1px solid var(--line);border-radius:99px;background:#fff}
+.avatar{box-shadow:inset 0 0 0 1px #cde4d4}
+.appLayout{grid-template-columns:250px 1fr}
+.side{padding:25px 15px;background:linear-gradient(180deg,#14271d,#102019);border-right:1px solid #26382f;position:relative;overflow:hidden}
+.side:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-90px;top:80px;background:#8ee0ad12;filter:blur(8px);animation:floatSoft 7s infinite}
+.side button{position:relative;z-index:1;padding:13px 14px;font-size:11px}
+.side small{position:relative;z-index:1;margin-top:20px}
+.content{padding:42px clamp(18px,4vw,55px) 60px;max-width:1550px}
+.pageTitle{margin-bottom:30px}
+.pageTitle h1{font-size:38px;letter-spacing:-2px}
+.pageTitle p{font-size:12px}
+.pageTitle .eyebrow{font-size:9px;letter-spacing:2.3px}
+.grid4{gap:15px}
+.metric{position:relative;overflow:hidden;padding:22px}
+.metric:before{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:#8ee0ad18}
+.metric small{letter-spacing:.8px}
+.metric strong{font-size:30px}
+.metric span{position:relative}
+.gridMain{gap:15px}
+.panel{padding:23px;border-radius:20px;box-shadow:0 8px 30px #17332606}
+.panel h3{font-size:15px;letter-spacing:-.3px}
+.parking{gap:10px}
+.slot{height:72px;border-radius:13px}
+.slot.free:after{content:"AVAILABLE";position:absolute;bottom:5px;font-size:6px;letter-spacing:.7px;opacity:.65}
+.slot.busy:after{content:"OCCUPIED";position:absolute;bottom:5px;font-size:6px;letter-spacing:.7px;opacity:.65}
+.slot.res:after{content:"RESERVED";position:absolute;bottom:5px;font-size:6px;letter-spacing:.7px;opacity:.65}
+.searchbar{background:#fff;padding:8px;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px #17332608}
+.searchbar input,.searchbar select{border:0;background:#f7f9f7}
+.locationCards{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.locCard{border-radius:20px;box-shadow:0 10px 35px #17332609}
+.locCard img{height:180px;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.locCard:hover img{transform:scale(1.07)}
+.locCard .body{padding:19px}
+.locCard h3{font-size:16px}
+.badge{letter-spacing:.4px}
+.bookingTable{box-shadow:0 10px 35px #17332608;border-radius:16px}
+.bookingTable tr{transition:.2s}
+.bookingTable tr:not(:first-child):hover{background:#f7faf7}
+.bookingTable td,.bookingTable th{padding:17px}
+.profileCard{box-shadow:0 10px 35px #17332608}
+.helpGrid{gap:16px}
+.help{position:relative;overflow:hidden;min-height:160px}
+.help:after{content:"↗";position:absolute;right:18px;bottom:15px;color:#8cb69a;font-size:18px;transition:.25s}
+.help:hover:after{transform:translate(3px,-3px)}
+.primary{box-shadow:0 8px 20px #397a581f}
+.ai{width:58px;height:58px;background:linear-gradient(145deg,#183528,#2d6f4c);border:1px solid #8ee0ad33}
+.chat{border:1px solid var(--line);box-shadow:0 25px 80px #17332625}
+.chatHead{background:linear-gradient(135deg,#14271d,#2c6748);padding:17px}
+.chatBody{background:linear-gradient(#fff,#f7faf7);padding:20px}
+@media(max-width:900px){.locationCards{grid-template-columns:1fr 1fr}.appLayout{grid-template-columns:1fr}.side{display:flex;gap:5px;padding:9px;position:sticky;top:82px;z-index:20}.side button{padding:10px 12px}.side small{display:none}.content{padding-top:28px}}
+@media(max-width:600px){.dashboardHero{grid-template-columns:1fr!important}.dashboardHero>div:nth-child(2){display:none}.locationCards{grid-template-columns:1fr}.user span{display:none}.appbar{height:72px}.side{top:72px;overflow-x:auto}.pageTitle{align-items:flex-start;gap:15px;flex-direction:column}.pageTitle h1{font-size:31px}}
+
+.realLocationPanel{animation:slideUp .65s both}
+#placeSuggestions button{background:#fff;border:1px solid #dce6df;border-radius:999px;padding:8px 11px;font:600 9px Manrope;color:#476052;cursor:pointer;transition:.2s}
+#placeSuggestions button:hover{transform:translateY(-2px);border-color:#9ec8ab;background:#f5fbf6}
+.locationResult{animation:slideUp .45s both}
+.locationPin{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#e9f6ec;color:#397a58;font-size:20px;box-shadow:0 8px 20px #397a5815}
+.nearbyRow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #edf1ee}
+.nearbyRow:last-child{border-bottom:0}
+.availDot{width:8px;height:8px;border-radius:50%;display:inline-block;background:#4e9b6c;box-shadow:0 0 0 5px #4e9b6c14;animation:statusBlink 2s infinite}
+@media(max-width:600px){.realLocationPanel>div:nth-child(2){grid-template-columns:1fr!important}.realLocationPanel button{width:100%}}
+.locationChoice{transition:.2s;border-radius:12px}.locationChoice:hover{background:#f7faf7;padding-left:8px!important;padding-right:8px!important}.locationChoice .primary{white-space:nowrap}.realLocationPanel .smallbtn{white-space:nowrap}
+
+/* AUTH POPUPS + MOTION FIXES */
+.loginFloat{position:fixed;right:25px;bottom:95px;z-index:70;border:1px solid #dfe8e1;background:#fff;color:#14231a;border-radius:999px;padding:14px 18px;font:800 12px Manrope;box-shadow:0 15px 40px #17332620;transition:.25s;cursor:pointer}.loginFloat:hover{transform:translateY(-3px);box-shadow:0 20px 50px #17332628}.modalBackdrop{display:none;position:fixed;inset:0;z-index:120;background:#07120bcc;backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .25s}.modalBackdrop.open{display:flex;opacity:1}.loginModal{position:relative;width:min(440px,100%);background:#fff;border:1px solid #e0e8e2;border-radius:24px;padding:32px;box-shadow:0 35px 100px #0005;transform:translateY(18px) scale(.97);transition:.3s}.modalBackdrop.open .loginModal{transform:none}.modalClose{position:absolute;right:15px;top:13px;width:34px;height:34px;border:0;border-radius:50%;background:#f2f6f3;color:#385044;font-size:22px;cursor:pointer}.loginModal h3{font:800 31px Manrope;letter-spacing:-1.5px;margin:8px 0}.loginModal>p{font-size:12px;color:#78847c;margin:0 0 18px;line-height:1.7}.authMsg{display:none;margin:10px 0;padding:10px 12px;border-radius:9px;font-size:10px;line-height:1.5}.authMsg.show{display:block} .forgotLink{display:block;margin:13px auto 0;border:0;background:transparent;color:#397a58;font:700 11px Manrope;cursor:pointer}#register{scroll-margin-top:100px}@media(max-width:600px){.loginFloat{right:15px;bottom:82px;padding:12px 14px;font-size:11px}.loginModal{padding:27px 20px;border-radius:20px}}
+</style>
+
+<style>
+.chat{width:360px;max-width:calc(100vw - 30px)}
+.chatHead{display:flex;justify-content:space-between;align-items:center}.chatHead button{border:0;background:transparent;color:#fff;font-size:22px;cursor:pointer}.chatBody{height:340px;overflow:auto;padding:15px}.chatMsg{max-width:88%;padding:10px 12px;border-radius:13px;margin:0 0 10px;line-height:1.55;white-space:pre-wrap}.chatMsg.bot{background:#f0f6f1;color:#45564b}.chatMsg.user{margin-left:auto;background:#173528;color:#fff}.chatForm{display:flex;gap:7px;padding:10px 12px;border-top:1px solid var(--line)}.chatForm input{flex:1;padding:10px;border:1px solid var(--line);border-radius:9px;outline:0}.chatForm button{border:0;background:#173528;color:#fff;border-radius:9px;padding:0 13px;font-weight:700}.chat.open{display:block}.authRight .submit{cursor:pointer}.dynamicEmpty{padding:30px;text-align:center;color:#829087}.statusChip{font-size:8px;padding:5px 8px;border-radius:99px;background:#e7f5eb;color:#2f7552}.dangerBtn{border:0;background:#fff0f2;color:#c65a65;border-radius:8px;padding:8px 10px;font-size:10px;font-weight:700;cursor:pointer}.adminGrid{display:grid;grid-template-columns:1.3fr .7fr;gap:14px}.adminActions{display:flex;gap:8px;flex-wrap:wrap}.miniForm{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px}.miniForm input,.miniForm select{padding:10px;border:1px solid var(--line);border-radius:8px}.slot.maintenance{color:#777;background:#f1f1f1;border-color:#ccc;cursor:not-allowed}@media(max-width:900px){.appLayout{grid-template-columns:1fr}.side{display:none}.grid4{grid-template-columns:repeat(2,1fr)}.locationCards,.adminGrid{grid-template-columns:1fr}.miniForm{grid-template-columns:1fr}.chat{right:15px;bottom:80px}}
+</style>
+</head>
+<body><div id="scrollProgress"></div>
+
+<div id="landing" class="landing">
+<nav class="nav"><div class="logo">smart<span>park.</span></div><div class="navlinks"><a href="#story">Discover</a><a href="#register">Register</a><a href="#story">How it works</a></div><button onclick="document.getElementById('register').scrollIntoView({behavior:'smooth'})">Get Started</button></nav>
+<section class="hero"><div class="heroWatermark" style="position:absolute;inset:auto -5% 7%;font:800 17vw Manrope;color:#ffffff08;letter-spacing:-10px;white-space:nowrap;pointer-events:none">SMARTPARK</div><div><div class="pill">Smart Parking Management System</div><h1>Parking, made <span>effortless.</span></h1><p>Find a nearby space, reserve it before you arrive, and manage your parking from one intelligent platform.</p><div class="heroBtns"><button class="btn" onclick="document.getElementById('story').scrollIntoView()">Discover SmartPark ↓</button><button class="btn ghost" onclick="document.getElementById('register').scrollIntoView({behavior:'smooth'})">Create Account</button></div><div class="scroll">SCROLL TO EXPLORE</div></div></section>
+
+<section class="container story" id="story"><div class="center"><div class="eyebrow">The experience</div><h2>One platform. Every parking need.</h2><p class="introText">Discover the complete journey from finding a parking location to reserving a slot and managing your bookings.</p></div>
+<div class="scene"><div class="pic"><img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1100&q=88"></div><div class="copy"><div class="n">01 / DISCOVER</div><h3>Know where to park before you arrive.</h3><p>Explore nearby parking locations through a simple visual experience and make your decision before you start driving around.</p><div class="quote">Less searching. More moving.</div></div></div>
+<div class="scene rev"><div class="pic"><img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1100&q=88"></div><div class="copy"><div class="n">02 / AVAILABILITY</div><h3>See what is available in real time.</h3><p>Quickly understand which spaces are available, occupied or reserved without navigating complicated screens.</p><div class="quote">Live information, presented simply.</div></div></div>
+<div class="scene"><div class="pic"><img src="https://images.unsplash.com/photo-1551830820-330a71b99659?auto=format&fit=crop&w=1100&q=88"></div><div class="copy"><div class="n">03 / RESERVE</div><h3>Choose your space. Make it yours.</h3><p>Select a convenient slot and reserve it through a smooth booking flow.</p><div class="quote">A few taps from finding a space to booking it.</div></div></div>
+<div class="scene rev"><div class="pic"><img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1100&q=88"></div><div class="copy"><div class="n">04 / ARRIVE</div><h3>Drive in with confidence.</h3><p>Your reservation keeps the important parking details organized so you can arrive without the usual uncertainty.</p><div class="quote">Your parking is ready when you are.</div></div></div>
+<div class="scene"><div class="pic"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1100&q=88"></div><div class="copy"><div class="n">05 / MANAGE</div><h3>Keep every booking in one place.</h3><p>View upcoming reservations, parking history and account details from a clean personal dashboard.</p><div class="quote">Parking that works around your day.</div></div></div>
+</section>
+
+<section class="auth" id="register">
+<div class="authLeft"><div><div class="eyebrow" style="color:#a9e6bb">GET STARTED</div><h2>Create your account.</h2><p>Discover parking, check live availability, reserve a slot and manage your parking experience from one place.</p></div><div class="status">● LIVE PARKING &nbsp; <b>Live availability</b><br><span style="color:#9aaea1">Central City · Smart monitoring active</span></div></div>
+<div class="authRight"><h3>Create your account</h3><p>Register with your details to access Smart Parking.</p><div class="field"><label>FULL NAME</label><input id="newName" placeholder="Your full name" autocomplete="name"></div><div class="field"><label>PHONE NUMBER</label><input id="phone" type="tel" placeholder="+91 XXXXX XXXXX" autocomplete="tel"></div><div class="field"><label>EMAIL ADDRESS</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email"></div><div class="field"><label>PASSWORD</label><input id="password" type="password" placeholder="Minimum 6 characters" autocomplete="new-password"></div><div id="authMessage" style="display:none;margin:12px 0;padding:10px 12px;border-radius:9px;font-size:10px"></div><button class="submit" id="authSubmit" onclick="registerAccount()">Create Account →</button><p style="text-align:center;color:#829087;font-size:10px">Secure account • Easy booking • Smart assistance</p></div></section>
+
+<div class="modalBackdrop" id="loginModal" aria-hidden="true"><div class="loginModal" role="dialog" aria-modal="true"><button class="modalClose" onclick="closeLogin()">×</button><div class="eyebrow">SMART PARKING</div><h3>Welcome back</h3><p>Sign in to continue to your parking dashboard.</p><div class="field"><label>EMAIL ADDRESS</label><input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email"></div><div class="field"><label>PASSWORD</label><input id="loginPassword" type="password" placeholder="Your password" autocomplete="current-password"></div><div id="loginMessage" class="authMsg"></div><button class="submit" id="loginSubmit" onclick="loginAccount()">Sign In →</button><button class="forgotLink" onclick="openForgot()">Forgot password?</button></div></div>
+
+<div class="modalBackdrop" id="forgotModal" aria-hidden="true"><div class="loginModal" role="dialog" aria-modal="true"><button class="modalClose" onclick="closeForgot()">×</button><div class="eyebrow">ACCOUNT RECOVERY</div><h3>Reset your password</h3><p id="forgotSub">Enter your registered email to request a verification code.</p><div id="forgotStepEmail"><div class="field"><label>REGISTERED EMAIL</label><input id="forgotEmail" type="email" placeholder="you@example.com"></div><div id="forgotMessage" class="authMsg"></div><button class="submit" id="sendOtpBtn" onclick="requestOtp()">Send Verification Code →</button></div><div id="forgotStepOtp" style="display:none"><div class="field"><label>6-DIGIT OTP</label><input id="otpCode" inputmode="numeric" maxlength="6" placeholder="Enter code"></div><div class="field"><label>NEW PASSWORD</label><input id="resetPassword" type="password" placeholder="Minimum 6 characters"></div><div class="field"><label>CONFIRM PASSWORD</label><input id="resetPassword2" type="password" placeholder="Repeat new password"></div><div id="otpMessage" class="authMsg"></div><button class="submit" onclick="resetPassword()">Reset Password →</button><button class="forgotLink" onclick="requestOtp(true)">Resend code</button></div></div></div>
+<footer>© 2026 SmartPark · Smart Parking Management System</footer></div>
+
+<div id="app" class="app">
+<header class="appbar"><div class="appbrand">smart<span>park.</span></div><div class="user"><span id="welcomeName">Welcome, User</span><div class="avatar" id="avatar">U</div></div></header>
+<div class="appLayout">
+<aside class="side">
+<small>MAIN</small><button class="active" data-page="dashboard">⌂ &nbsp; Dashboard</button><button data-page="find">⌖ &nbsp; Find Parking</button><button data-page="book">▣ &nbsp; Book a Slot</button>
+<small>MY PARKING</small><button data-page="bookings">◷ &nbsp; My Bookings</button><button data-page="history">↻ &nbsp; Parking History</button><button data-page="vehicles">▱ &nbsp; My Vehicles</button>
+<small>ACCOUNT</small><button data-page="profile">○ &nbsp; My Profile</button><button data-page="help">? &nbsp; Help & Support</button>
+<small>ADMINISTRATION</small><button data-page="admin">▦ &nbsp; Admin Panel</button>
+<small></small><button onclick="logout()">↩ &nbsp; Logout</button>
+</aside>
+<main class="content">
+
+<section class="page active" id="dashboard"><div class="pageTitle"><div><div class="eyebrow">HOME / OVERVIEW</div><h1>Good evening, <span id="dashName">User</span>.</h1><p>Here's what's happening with your parking today.</p></div><button class="primary" onclick="showPage('find')">Find Parking →</button></div><div class="dashboardHero" style="position:relative;overflow:hidden;display:grid;grid-template-columns:1.25fr .75fr;gap:20px;margin-bottom:16px;padding:27px;border-radius:22px;color:#fff;background:linear-gradient(110deg,#153024dd,#285a40cc),url('https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1400&q=85') center/cover;box-shadow:0 20px 55px #17332618">
+<div style="position:relative;z-index:1"><div style="font-size:9px;letter-spacing:2px;color:#b9e8c9;font-weight:800">SMARTPARK LIVE</div><h2 style="font:800 29px Manrope;margin:8px 0;letter-spacing:-1.4px">Your parking, at a glance.</h2><p style="max-width:510px;font-size:12px;line-height:1.75;color:#dce9e0;margin:0">Central City is currently showing <b style="color:#b9e8c9">18 available spaces</b>. Your next reservation starts at 6:30 PM.</p><button class="btn" style="margin-top:17px" onclick="showPage('book')">Reserve a space →</button></div>
+<div style="position:relative;z-index:1;display:grid;place-items:center"><div style="width:185px;height:185px;border-radius:50%;border:1px solid #ffffff28;background:#ffffff0d;display:grid;place-items:center;animation:floatSoft 5s infinite"><div style="text-align:center"><strong style="display:block;font:800 48px Manrope">18</strong><span style="font-size:9px;letter-spacing:1.5px;color:#cfe9d8">AVAILABLE NOW</span></div></div></div>
+</div><div class="grid4"><div class="metric"><small>TOTAL PARKING SLOTS</small><strong>48</strong><span style="font-size:10px;color:#829087">Across all locations</span></div><div class="metric"><small>AVAILABLE SLOTS</small><strong class="green">18</strong><span style="font-size:10px;color:#829087">Live right now</span></div><div class="metric"><small>OCCUPIED SLOTS</small><strong class="red">21</strong><span style="font-size:10px;color:#829087">Currently occupied</span></div><div class="metric"><small>RESERVED SLOTS</small><strong class="yellow">09</strong><span style="font-size:10px;color:#829087">Upcoming reservations</span></div><div class="metric"><small>MY BOOKINGS</small><strong>12</strong><span style="font-size:10px;color:#829087">Total reservations</span></div><div class="metric"><small>UPCOMING</small><strong>01</strong><span style="font-size:10px;color:#829087">Next booking today</span></div><div class="metric"><small>TIME SAVED</small><strong>4.2h</strong><span style="font-size:10px;color:#829087">This month</span></div></div><div class="gridMain"><div class="panel"><h3>Live Parking Availability</h3><div class="parking" id="dashSlots"></div><p style="font-size:10px;color:#829087;margin-bottom:0">Green available · Red occupied · Yellow reserved</p></div><div class="panel"><h3>Next Booking</h3><div class="booking"><span>Central City Parking<br><small style="color:#829087">Today · 6:30 PM · A-08</small></span><span class="badge">CONFIRMED</span></div><button class="primary" style="margin-top:18px;width:100%" onclick="showPage('bookings')">View Booking</button></div></div></section>
+
+<section class="page" id="find"><div class="pageTitle"><div><div class="eyebrow">Explore</div><h1>Find Parking</h1><p>Discover parking locations near your destination.</p></div></div>
+<div class="realLocationPanel" style="position:relative;overflow:hidden;margin-bottom:16px;padding:20px;border:1px solid #dbe7df;border-radius:20px;background:linear-gradient(120deg,#ffffff,#f0f7f1);box-shadow:0 12px 35px #1733260b">
+  <div style="position:absolute;right:-35px;top:-55px;width:160px;height:160px;border-radius:50%;background:#8ee0ad25;filter:blur(5px);animation:floatSoft 6s infinite"></div>
+  <div style="position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
+    <div>
+      <div class="eyebrow">LOCATION-AWARE PARKING</div>
+      <h3 style="margin:5px 0 4px;font-size:18px;letter-spacing:-.5px">Find parking around a real place</h3>
+      <p style="margin:0;color:#748078;font-size:11px;line-height:1.6">Allow location access, or search for a hospital, mall, garden, cinema, area and more.</p>
+    </div>
+    <button class="primary" id="locateMeBtn" onclick="detectRealLocation()">◎ Use My Current Location</button>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr auto;gap:9px;margin-top:16px">
+    <div style="display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #dce6df;border-radius:13px;padding:0 13px">
+      <span style="font-size:17px">⌕</span>
+      <input id="placeSearch" style="width:100%;border:0;outline:0;padding:13px 0;background:transparent;font:500 12px Manrope;color:#14231a" placeholder="Try VR Mall Nagpur, hospital, mall, garden, cinema, area..." autocomplete="off" onkeydown="if(event.key==='Enter')searchPlace()">
+    </div>
+    <button class="smallbtn" onclick="searchPlace()">Search Place</button>
+  </div>
+  <div id="placeSuggestions" style="display:none;margin-top:9px;gap:7px;flex-wrap:wrap"></div><div style="font-size:8px;color:#8a958e;margin-top:8px">🌍 Worldwide place search · powered by OpenStreetMap data</div>
+  <div id="locationResult" style="display:none;margin-top:14px"></div>
+</div>
+<div class="searchbar"><input placeholder="Search location, landmark or area"><select><option>Any availability</option><option>Available now</option><option>Covered parking</option></select><button class="primary">Search</button></div><div style="position:relative;height:185px;margin:0 0 16px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(#dcebdcaa,#f4f7f4aa),url('https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=1600&q=85') center/cover">
+<div style="position:absolute;inset:0;background:radial-gradient(circle at 48% 48%,#fff 0 3px,#397a5833 4px 16px,transparent 17px),radial-gradient(circle at 30% 35%,#fff 0 3px,#397a5833 4px 15px,transparent 16px),radial-gradient(circle at 72% 62%,#fff 0 3px,#397a5833 4px 15px,transparent 16px)"></div>
+<div style="position:absolute;left:20px;bottom:18px;padding:12px 15px;background:#ffffffeb;border:1px solid #fff;border-radius:12px;box-shadow:0 10px 30px #17332615"><b style="font-size:12px">8 parking locations nearby</b><div style="font-size:9px;color:#748078;margin-top:3px">Live availability · Updated just now</div></div></div><div class="locationCards"><div class="locCard"><img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=700&q=85"><div class="body"><h3>Central City Parking</h3><p>0.4 km away · live spaces available</p><div class="row"><b class="green">₹30 / hour</b><button class="smallbtn" onclick="showPage('book')">View Slots</button></div></div></div><div class="locCard"><img src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=700&q=85"><div class="body"><h3>Metro Plaza Parking</h3><p>1.2 km away · 09 spaces available</p><div class="row"><b class="green">₹25 / hour</b><button class="smallbtn" onclick="showPage('book')">View Slots</button></div></div></div><div class="locCard"><img src="https://images.unsplash.com/photo-1551830820-330a71b99659?auto=format&fit=crop&w=700&q=85"><div class="body"><h3>Station Parking</h3><p>1.8 km away · 05 spaces available</p><div class="row"><b class="green">₹20 / hour</b><button class="smallbtn" onclick="showPage('book')">View Slots</button></div></div></div></div></section>
+
+<section class="page" id="book"><div class="pageTitle"><div><div class="eyebrow">Reservation</div><h1>Book a Parking Slot</h1><p>Select a location, date and available slot.</p></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><span class="badge">● LIVE STATUS</span><span class="badge" style="background:#fff8df;color:#a27e24">₹30 / HOUR</span><span class="badge" style="background:#eef3ff;color:#526da6">COVERED</span></div><div class="gridMain"><div class="panel"><h3>Central City Parking · Live Slots</h3><div class="parking" id="bookSlots"></div><p id="selected" style="font-size:11px;color:#66746b">Select an available slot to continue.</p></div><div class="panel"><h3>Booking Details</h3><div class="field"><label>DATE</label><input id="bookingDate" type="date"></div><div class="field"><label>START TIME</label><input id="startTime" type="time" value="18:30"></div><div class="field"><label>DURATION</label><select id="duration"><option value="1">1 hour</option><option value="2">2 hours</option><option value="3">3 hours</option></select></div><button class="primary" style="width:100%;margin-top:10px" onclick="confirmBooking()">Confirm Booking →</button></div></div></section>
+
+<section class="page" id="bookings"><div class="pageTitle"><div><div class="eyebrow">My parking</div><h1>My Bookings</h1><p>Manage your upcoming and past reservations.</p></div><button class="primary" onclick="showPage('book')">+ New Booking</button></div><div id="bookingsContent"></div></section>
+
+<section class="page" id="history"><div class="pageTitle"><div><div class="eyebrow">My parking</div><h1>Parking History</h1><p>Your previous parking activity.</p></div></div><div id="historyContent"></div></section>
+
+<section class="page" id="profile"><div class="pageTitle"><div><div class="eyebrow">Account</div><h1>My Profile</h1><p>Manage your personal information and preferences.</p></div><button class="primary" onclick="saveProfile()">Save Changes</button></div><div class="profile"><div class="profileCard"><div class="profileBig" id="profileAvatar">U</div><h3 id="profileName">User</h3><p style="font-size:11px;color:#829087">SmartPark member</p><div class="toggle"><span>Notifications</span><span class="switch"></span></div><div class="toggle"><span>Booking reminders</span><span class="switch"></span></div><div class="toggle"><span>AI assistance</span><span class="switch"></span></div></div><div class="profileCard"><h3>Personal Information</h3><div class="field"><label>FULL NAME</label><input id="profileFull"></div><div class="field"><label>EMAIL ADDRESS</label><input id="profileEmail" readonly></div><div class="field"><label>PHONE NUMBER</label><input id="profilePhone" placeholder="+91 XXXXX XXXXX"></div><div id="profileMessage" style="display:none;margin-top:10px;padding:10px;border-radius:9px;font-size:10px"></div></div></div></section>
+
+<section class="page" id="help"><div class="pageTitle"><div><div class="eyebrow">Support</div><h1>Help & Support</h1><p>Need help? Find an answer or contact support.</p></div></div><div class="helpGrid"><div class="help"><h3>How do I book a slot?</h3><p>Open Find Parking, choose a location, select an available slot and continue through the booking flow.</p></div><div class="help"><h3>Can I cancel a booking?</h3><p>Open My Bookings and select the reservation you want to manage.</p></div><div class="help"><h3>How does live availability work?</h3><p>The system displays the current state of parking slots for supported locations.</p></div><div class="help"><h3>Payment help</h3><p>For a production version, payment status and receipts can be connected to your backend.</p></div><div class="help"><h3>AI Assistant</h3><p>Use the floating assistant for quick guidance about parking and the website.</p></div><div class="help"><h3>Contact support</h3><p>Email support@smartpark.demo or connect your actual support system here.</p></div></div></section>
+
+<section class="page" id="vehicles"><div class="pageTitle"><div><div class="eyebrow">My parking</div><h1>My Vehicles</h1><p>Add and manage the vehicles you use for parking.</p></div><button class="primary" onclick="addVehicle()">+ Add Vehicle</button></div><div class="locationCards" id="vehicleCards"></div><div class="panel" style="margin-top:15px"><h3>Vehicle Management</h3><p style="font-size:12px;color:#6b786f;line-height:1.8">Save vehicle numbers and details so your parking bookings can be linked to the correct vehicle. You can update or delete vehicles anytime.</p></div></section>
+
+<section class="page" id="admin"><div class="pageTitle"><div><div class="eyebrow">Administration</div><h1>Admin Panel</h1><p>Monitor parking operations, users, bookings and slot status.</p></div></div><div id="adminContent"></div></section>
+
+</main></div></div>
+<button class="loginFloat" onclick="openLogin()">↪ Sign in / Login</button>
+<div class="chat" id="chat"><div class="chatHead"><div><strong>SmartPark AI</strong><small style="display:block;color:#b9e8c9;font-size:9px;margin-top:3px">Ask anything about the app or parking system</small></div><button onclick="toggleChat()" aria-label="Close">×</button></div><div class="chatBody" id="chatBody"><div class="chatMsg bot"><b>SmartPark AI</b><br>Hi! Ask me anything about SmartPark — booking, slots, login, dashboard, vehicles, admin panel, location, database, PHP/MySQL, security, or how the system works.</div></div><form class="chatForm" onsubmit="sendChat(event)"><input id="chatInput" autocomplete="off" placeholder="Ask about SmartPark…"><button type="submit">Send</button></form></div><button class="ai" onclick="toggleChat()" aria-label="Open SmartPark AI">✦</button>
+
+
+<script>
+const state = {user:null, slots:[], bookings:[], vehicles:[], stats:{}, selectedSlot:null};
+const pages = [...document.querySelectorAll('.page')].map(x=>x.id);
+
+function esc(v){return String(v??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+function showPage(id){
+  pages.forEach(p=>{const el=document.getElementById(p); if(el)el.classList.toggle('active',p===id)});
+  document.querySelectorAll('.side button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  if(id==='bookings'||id==='history'||id==='vehicles'||id==='admin'||id==='profile') refreshState();
+  if(id==='book') renderSlots('bookSlots');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function showMsg(id,msg,ok=false){const e=document.getElementById(id);if(!e)return;e.textContent=msg;e.classList.add('show');e.style.background=ok?'#e9f7ee':'#fff0f2';e.style.color=ok?'#2d7750':'#b14f5b'}
+async function api(action,data={},method='POST'){const url='index.php?action='+encodeURIComponent(action);const opts={method,credentials:'same-origin',headers:{'Accept':'application/json'}};if(method!=='GET'){opts.headers['Content-Type']='application/json';opts.body=JSON.stringify(data)}const r=await fetch(url,opts);let j={};try{j=await r.json()}catch(e){throw new Error('Server returned an invalid response. Check Apache/PHP.')}if(!r.ok||j.ok===false)throw new Error(j.message||'Request failed.');return j}
+function openLogin(){const m=document.getElementById('loginModal');m.classList.add('open');m.setAttribute('aria-hidden','false');setTimeout(()=>document.getElementById('loginEmail').focus(),120)}
+function closeLogin(){const m=document.getElementById('loginModal');m.classList.remove('open');m.setAttribute('aria-hidden','true')}
+function openForgot(){closeLogin();const m=document.getElementById('forgotModal');m.classList.add('open');m.setAttribute('aria-hidden','false');document.getElementById('forgotStepEmail').style.display='block';document.getElementById('forgotStepOtp').style.display='none';setTimeout(()=>document.getElementById('forgotEmail').focus(),120)}
+function closeForgot(){const m=document.getElementById('forgotModal');m.classList.remove('open');m.setAttribute('aria-hidden','true')}
+async function registerAccount(){const name=document.getElementById('newName').value.trim(),phone=document.getElementById('phone').value.trim(),email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;if(!name||!phone||!email||!password){showMsg('authMessage','Please fill in all fields.');return}if(password.length<6){showMsg('authMessage','Password must contain at least 6 characters.');return}const btn=document.getElementById('authSubmit');btn.disabled=true;btn.textContent='Creating account…';try{const res=await api('register',{name,phone,email,password});state.user=res.user;await loadState();openApp()}catch(e){showMsg('authMessage',e.message)}finally{btn.disabled=false;btn.textContent='Create Account →'}}
+async function loginAccount(){const email=document.getElementById('loginEmail').value.trim(),password=document.getElementById('loginPassword').value;if(!email||!password){showMsg('loginMessage','Please enter your email and password.');return}const btn=document.getElementById('loginSubmit');btn.disabled=true;btn.textContent='Signing in…';try{const res=await api('login',{email,password});state.user=res.user;await loadState();closeLogin();openApp()}catch(e){showMsg('loginMessage',e.message)}finally{btn.disabled=false;btn.textContent='Sign In →'}}
+async function requestOtp(resend=false){const email=document.getElementById('forgotEmail').value.trim();if(!email){showMsg('forgotMessage','Enter your registered email address.');return}const btn=document.getElementById('sendOtpBtn');btn.disabled=true;btn.textContent=resend?'Resending…':'Sending…';try{const res=await api('request_otp',{email});showMsg('forgotMessage',res.message||'Verification code sent.',true);document.getElementById('forgotStepEmail').style.display='none';document.getElementById('forgotStepOtp').style.display='block';document.getElementById('forgotSub').textContent='Enter the code sent to your registered email.';setTimeout(()=>document.getElementById('otpCode').focus(),80)}catch(e){showMsg('forgotMessage',e.message)}finally{btn.disabled=false;btn.textContent='Send Verification Code →'}}
+async function resetPassword(){const email=document.getElementById('forgotEmail').value.trim(),otp=document.getElementById('otpCode').value.trim(),p1=document.getElementById('resetPassword').value,p2=document.getElementById('resetPassword2').value;if(!/^\d{6}$/.test(otp)){showMsg('otpMessage','Enter the 6-digit verification code.');return}if(p1.length<6){showMsg('otpMessage','New password must contain at least 6 characters.');return}if(p1!==p2){showMsg('otpMessage','Passwords do not match.');return}try{const res=await api('reset_password',{email,otp,new_password:p1});showMsg('otpMessage',res.message||'Password reset successfully.',true);setTimeout(()=>{closeForgot();openLogin()},900)}catch(e){showMsg('otpMessage',e.message)}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLogin();closeForgot()}});document.querySelectorAll('.modalBackdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+function openApp(){document.getElementById('landing').classList.add('hidden');document.getElementById('app').classList.add('active');applyUser();showPage('dashboard');renderAll();window.scrollTo(0,0)}
+function applyUser(){if(!state.user)return;const n=state.user.name||'User', initial=n.charAt(0).toUpperCase();document.getElementById('welcomeName').textContent='Welcome, '+n;document.getElementById('dashName').textContent=n;document.getElementById('profileName').textContent=n;document.getElementById('profileAvatar').textContent=initial;document.getElementById('avatar').textContent=initial;document.getElementById('profileFull').value=n;document.getElementById('profileEmail').value=state.user.email||'';document.getElementById('profilePhone').value=state.user.phone||''}
+async function loadState(){const res=await api('state',{},'GET');state.user=res.user||state.user;state.slots=res.slots||[];state.bookings=res.bookings||[];state.vehicles=res.vehicles||[];state.stats=res.stats||{}}
+async function refreshState(){if(!state.user)return;try{await loadState();applyUser();renderAll()}catch(e){console.error(e)}}
+function logout(){fetch('index.php?action=logout',{headers:{Accept:'application/json'}}).finally(()=>{state.user=null;document.getElementById('app').classList.remove('active');document.getElementById('landing').classList.remove('hidden');setAuthMode(false);window.scrollTo({top:0,behavior:'smooth'})})}
+function slotClass(status){status=String(status).toLowerCase();return status==='available'?'free':status==='occupied'?'busy':status==='reserved'?'res':'maintenance'}
+function renderSlots(id){const box=document.getElementById(id);if(!box)return;box.innerHTML='';state.slots.forEach(s=>{const d=document.createElement('div');d.className='slot '+slotClass(s.status);d.textContent=s.slot_number;d.title=(s.status||'available').toUpperCase();if(s.status==='available'){d.onclick=()=>selectSlot(s)}else d.onclick=()=>toast('Slot '+s.slot_number+' is '+s.status+'.');box.appendChild(d)})}
+function selectSlot(s){state.selectedSlot=s;document.getElementById('selected').textContent='Selected: '+s.slot_number+' · Available · ₹'+Number(s.price_per_hour||30)+'/hour';document.getElementById('selected').style.color='#2f7552'}
+function renderDashboard(){const st=state.stats||{};const strongs=document.querySelectorAll('#dashboard .metric strong');const vals=[st.total_slots||0,st.available_slots||0,st.occupied_slots||0,st.reserved_slots||0,st.my_bookings||0,st.upcoming||0,st.time_saved||'0h'];strongs.forEach((e,i)=>{if(i<vals.length)e.textContent=vals[i]});renderSlots('dashSlots');const next=state.bookings.find(b=>['confirmed','booked','pending'].includes(String(b.status).toLowerCase()));const nextBox=document.querySelector('#dashboard .panel:nth-child(2) .booking');if(nextBox){nextBox.innerHTML=next?`<span>${esc(next.location||'Central City Parking')}<br><small style="color:#829087">${esc(next.booking_date)} · ${esc(next.start_time)} · ${esc(next.slot_number)}</small></span><span class="badge">${esc(String(next.status).toUpperCase())}</span>`:'<span>No upcoming booking</span>'}}
+function renderBookings(){const c=document.getElementById('bookingsContent');if(!c)return;if(!state.bookings.length){c.innerHTML='<div class="panel dynamicEmpty">No bookings yet. Choose an available slot to create your first reservation.</div>';return}c.innerHTML='<table class="bookingTable"><tr><th>LOCATION</th><th>DATE & TIME</th><th>SLOT</th><th>AMOUNT</th><th>STATUS</th><th>ACTION</th></tr>'+state.bookings.map(b=>`<tr><td>${esc(b.location||'Central City Parking')}</td><td>${esc(b.booking_date)} · ${esc(b.start_time)}</td><td>${esc(b.slot_number)}</td><td>₹${Number(b.amount||0).toFixed(2)}</td><td><span class="badge">${esc(String(b.status).toUpperCase())}</span></td><td>${['confirmed','booked','pending'].includes(String(b.status).toLowerCase())?`<button class="dangerBtn" onclick="cancelBooking(${Number(b.id)})">Cancel</button>`:'—'}</td></tr>`).join('')+'</table>'}
+function renderHistory(){const c=document.getElementById('historyContent');if(!c)return;const past=state.bookings.filter(b=>String(b.status).toLowerCase()!=='cancelled');const totalHours=past.reduce((a,b)=>a+Number(b.hours||1),0),spent=past.reduce((a,b)=>a+Number(b.amount||0),0);c.innerHTML=`<div class="grid4"><div class="metric"><small>TOTAL PARKING</small><strong>${past.length}</strong></div><div class="metric"><small>TOTAL HOURS</small><strong>${totalHours}h</strong></div><div class="metric"><small>TOTAL SPENT</small><strong>₹${spent.toFixed(0)}</strong></div><div class="metric"><small>FAVOURITE</small><strong style="font-size:18px">${esc(past[0]?.location||'—')}</strong></div></div><div class="panel" style="margin-top:15px"><h3>Recent activity</h3>${past.slice(0,8).map(b=>`<div class="booking"><span>${esc(b.location||'Parking')} · ${esc(b.slot_number)}<br><small style="color:#829087">${esc(b.booking_date)} · ${esc(b.start_time)} · ${Number(b.hours||1)} hour(s)</small></span><b>₹${Number(b.amount||0).toFixed(0)}</b></div>`).join('')||'<div class="dynamicEmpty">No parking history yet.</div>'}</div>`}
+function renderVehicles(){const c=document.getElementById('vehicleCards');if(!c)return;c.innerHTML=state.vehicles.length?state.vehicles.map((v,i)=>`<div class="profileCard"><div class="profileBig">${String(v.vehicle_type).toLowerCase()==='bike'?'🏍':'🚗'}</div><h3>${esc(v.vehicle_number)}</h3><p style="font-size:11px;color:#829087">${esc(v.vehicle_type)}</p><div class="row"><span class="badge">${i===0?'PRIMARY':'SAVED'}</span><button class="dangerBtn" onclick="deleteVehicle(${Number(v.id)})">Delete</button></div></div>`).join(''):'<div class="panel dynamicEmpty">No vehicles saved yet. Click “+ Add Vehicle” to add one.</div>'}
+function renderAdmin(){const c=document.getElementById('adminContent');if(!c)return;if(state.user?.role!=='admin'){c.innerHTML='<div class="panel dynamicEmpty">Admin access is restricted to administrator accounts.</div>';return}const st=state.stats||{};c.innerHTML=`<div class="grid4"><div class="metric"><small>TOTAL SLOTS</small><strong>${st.total_slots||0}</strong></div><div class="metric"><small>AVAILABLE</small><strong class="green">${st.available_slots||0}</strong></div><div class="metric"><small>OCCUPIED</small><strong class="red">${st.occupied_slots||0}</strong></div><div class="metric"><small>RESERVED</small><strong class="yellow">${st.reserved_slots||0}</strong></div></div><div class="adminGrid" style="margin-top:14px"><div class="panel"><h3>Parking Slot Management</h3><div class="parking" id="adminSlots"></div><div class="adminActions" style="margin-top:18px"><button class="smallbtn" onclick="addAdminSlot()">+ Add Slot</button><button class="smallbtn" onclick="refreshState()">Refresh Data</button></div></div><div class="panel"><h3>System Overview</h3><div class="booking"><span>Registered Users</span><b>${st.users||0}</b></div><div class="booking"><span>Total Bookings</span><b>${st.bookings||0}</b></div><div class="booking"><span>Available Slots</span><b>${st.available_slots||0}</b></div><div class="booking"><span>Active Reservations</span><b>${st.reserved_slots||0}</b></div></div></div><div class="panel" style="margin-top:14px"><h3>Recent Bookings</h3>${state.bookings.slice(0,8).map(b=>`<div class="booking"><span>${esc(b.user_name||'User')} · ${esc(b.slot_number)}<br><small style="color:#829087">${esc(b.location||'Central City Parking')} · ${esc(b.booking_date)}</small></span><span class="statusChip">${esc(String(b.status).toUpperCase())}</span></div>`).join('')||'<div class="dynamicEmpty">No bookings.</div>'}</div>`;renderSlots('adminSlots')}
+function renderAll(){renderDashboard();renderBookings();renderHistory();renderVehicles();renderAdmin();applyUser()}
+function defaultDate(){const d=new Date();return d.toISOString().slice(0,10)}
+async function confirmBooking(){if(!state.selectedSlot){toast('Please select an available slot first.');return}const date=document.getElementById('bookingDate').value||defaultDate(),start=document.getElementById('startTime').value,duration=Number(document.getElementById('duration').value||1);const [h,m]=start.split(':').map(Number);if(h+duration>=24){toast('Choose an earlier start time for this duration.');return}const end=`${String(h+duration).padStart(2,'0')}:${String(m).padStart(2,'0')}`;try{const r=await api('book',{slot_id:state.selectedSlot.id,booking_date:date,start_time:start,end_time:end});toast(r.message);state.selectedSlot=null;await loadState();renderAll();showPage('bookings')}catch(e){toast(e.message)}}
+async function cancelBooking(id){if(!confirm('Cancel this booking?'))return;try{const r=await api('cancel_booking',{booking_id:id});toast(r.message);await loadState();renderAll()}catch(e){toast(e.message)}}
+async function addVehicle(){const number=prompt('Enter vehicle number (e.g. MH 31 AB 1234):');if(!number)return;const type=prompt('Enter vehicle type (Car/Bike/etc.):','Car');if(!type)return;try{const r=await api('add_vehicle',{vehicle_number:number,vehicle_type:type});toast(r.message);await loadState();renderVehicles()}catch(e){toast(e.message)}}
+async function deleteVehicle(id){if(!confirm('Delete this vehicle?'))return;try{const r=await api('delete_vehicle',{vehicle_id:id});toast(r.message);await loadState();renderVehicles()}catch(e){toast(e.message)}}
+async function saveProfile(){try{const r=await api('profile',{name:document.getElementById('profileFull').value.trim(),phone:document.getElementById('profilePhone').value.trim()});state.user=r.user;applyUser();const m=document.getElementById('profileMessage');m.textContent=r.message;m.style.display='block';m.style.background='#e9f7ee';m.style.color='#2d7750';setTimeout(()=>m.style.display='none',2200)}catch(e){toast(e.message)}}
+async function addAdminSlot(){if(state.user?.role!=='admin')return;const n=prompt('Slot number (e.g. A-25):');if(!n)return;const type=prompt('Slot type:','Covered');const price=prompt('Price per hour:','30');try{const r=await api('admin_add_slot',{slot_number:n,slot_type:type||'Covered',price_per_hour:Number(price)||30});toast(r.message);await loadState();renderAll()}catch(e){toast(e.message)}}
+function toast(msg){let old=document.getElementById('appToast');if(old)old.remove();const d=document.createElement('div');d.id='appToast';d.textContent=msg;d.style.cssText='position:fixed;right:24px;top:95px;z-index:500;background:#14271d;color:#fff;padding:11px 14px;border-radius:11px;font:600 10px DM Sans;box-shadow:0 15px 35px #17332630;animation:slideUp .3s both';document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}
+function toggleChat(){document.getElementById('chat').classList.toggle('open');if(document.getElementById('chat').classList.contains('open'))setTimeout(()=>document.getElementById('chatInput').focus(),50)}
+function appendChat(text,who){const body=document.getElementById('chatBody');const d=document.createElement('div');d.className='chatMsg '+who;d.innerHTML=who==='bot'?'<b>SmartPark AI</b><br>'+esc(text).replace(/\n/g,'<br>'):esc(text);body.appendChild(d);body.scrollTop=body.scrollHeight}
+async function sendChat(e){e.preventDefault();const input=document.getElementById('chatInput'),q=input.value.trim();if(!q)return;appendChat(q,'user');input.value='';try{const r=await api('assistant',{message:q});setTimeout(()=>appendChat(r.reply,'bot'),180)}catch(err){appendChat('I could not reach the assistant right now. You can still use the parking features normally.','bot')}}
+
+const motionObserver=new IntersectionObserver((entries,observer)=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}})},{threshold:.14,rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.scene').forEach(el=>motionObserver.observe(el));
+
+(async function init(){document.getElementById('bookingDate').value=defaultDate();try{const r=await api('state',{},'GET');if(r.authenticated){state.user=r.user;await loadState();openApp()}}catch(e){console.warn(e)}})();
+</script>
+
+<script>
+const placeTypes = [
+  ["🏥","Hospital"],["🛍️","Mall"],["🌳","Garden / Park"],["🎬","Cinema"],
+  ["🏨","Hotel"],["🏫","College / School"],["🚉","Railway Station"],["🏢","Office / Area"]
+];
+
+(function initLocationUI(){
+  const s=document.getElementById("placeSuggestions");
+  if(!s)return;
+  s.style.display="flex";
+  s.innerHTML=placeTypes.map(x=>`<button onclick="quickPlace('${x[1]}')">${x[0]} ${x[1]}</button>`).join("");
+})();
+
+function quickPlace(type){
+  const input=document.getElementById("placeSearch");
+  input.value=type;
+  searchPlace();
+}
+
+function setLocationLoading(text){
+  const r=document.getElementById("locationResult");
+  r.style.display="block";
+  r.innerHTML=`<div style="display:flex;align-items:center;gap:12px;padding:16px;background:#fff;border:1px solid #dce6df;border-radius:15px"><div class="locationPin" style="animation:pulseGlow 1.2s infinite">◎</div><div><b style="font-size:12px">${text}</b><div style="font-size:9px;color:#7a867e;margin-top:3px">Checking nearby parking options…</div></div></div>`;
+}
+
+function detectRealLocation(){
+  const btn=document.getElementById("locateMeBtn");
+  if(!navigator.geolocation){
+    showLocationResult("Location isn't supported by this browser.","Please search for a place manually.");
+    return;
+  }
+  btn.disabled=true;
+  btn.textContent="Locating…";
+  setLocationLoading("Detecting your current location");
+  navigator.geolocation.getCurrentPosition(async p=>{
+    const {latitude,longitude}=p.coords;
+    try{
+      const res=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`);
+      const data=await res.json();
+      const name=data.display_name || `Current location (${latitude.toFixed(4)}, ${longitude.toFixed(4)})`;
+      document.getElementById("placeSearch").value=name.split(",").slice(0,2).join(",");
+      showLocationResult("Your location detected","Showing parking options around your current area.",name,latitude,longitude);
+    }catch(e){
+      showLocationResult("Location detected","We can check nearby parking around your current coordinates.",`${latitude.toFixed(5)}, ${longitude.toFixed(5)}`,latitude,longitude);
+    }
+    btn.disabled=false;btn.textContent="◎ Location Detected";
+  },err=>{
+    btn.disabled=false;btn.textContent="◎ Use My Current Location";
+    showLocationResult("Location permission needed","Allow location access in your browser, then try again. You can also search a place manually.");
+  },{enableHighAccuracy:true,timeout:10000,maximumAge:60000});
+}
+
+async function searchPlace(){
+  const q=document.getElementById("placeSearch").value.trim();
+  if(!q)return;
+  setLocationLoading(`Finding “${q}”`);
+  try{
+    const url=`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&addressdetails=1&q=${encodeURIComponent(q)}`;
+    const res=await fetch(url,{headers:{"Accept-Language":"en"}});
+    const data=await res.json();
+    if(!data.length){
+      showLocationResult(`Couldn't find “${q}”`,"Try adding your city or choose one of the category suggestions.");
+      return;
+    }
+    const places=data.filter(p=>p.display_name);
+    showPlaceChoices(places, q);
+  }catch(e){
+    showLocationResult("Search unavailable","For this preview, make sure you are connected to the internet. You can still demonstrate the parking flow with the sample locations below.");
+  }
+}
+
+function escapeLocationText(v){return String(v||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}[m]));}
+function showPlaceChoices(places,q){
+ const r=document.getElementById("locationResult"); r.style.display="block";
+ if(!places.length){showLocationResult(`Couldn't find “${escapeLocationText(q)}”`,`Try adding the city, state or country.`);return;}
+ r.innerHTML=`<div style="padding:16px;background:#fff;border:1px solid #dce6df;border-radius:16px;animation:slideUp .45s both">
+   <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div><div style="font-size:9px;letter-spacing:1.5px;color:#6e8176;font-weight:800">CHOOSE YOUR LOCATION</div><h4 style="margin:4px 0;font-size:14px">Places matching “${escapeLocationText(q)}”</h4><p style="margin:0;color:#758178;font-size:10px">Select the exact destination to see parking around it.</p></div><span class="badge">${places.length} RESULTS</span></div>
+   <div style="margin-top:12px">${places.map((p,i)=>`<div class="locationChoice" style="display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #edf1ee">
+     <div class="locationPin">⌖</div><div style="flex:1;min-width:0"><b style="font-size:11px">${escapeLocationText((p.name||p.display_name.split(',')[0]))}</b><div style="font-size:9px;color:#829087;margin-top:4px;line-height:1.45">${escapeLocationText(p.display_name)}</div></div>
+     <button class="primary" onclick="selectSearchedPlace(${i})">Select</button></div>`).join('')}</div></div>`;
+ window.__searchedPlaces=places;
+}
+function selectSearchedPlace(i){
+ const p=(window.__searchedPlaces||[])[i]; if(!p)return;
+ const lat=parseFloat(p.lat),lon=parseFloat(p.lon);
+ showLocationResult("Location selected","Parking availability around this destination",p.display_name,lat,lon);
+ toastLocation("Location selected ✓");
+}
+function toastLocation(msg){
+ const old=document.getElementById('locationToast'); if(old)old.remove();
+ const d=document.createElement('div');d.id='locationToast';d.textContent=msg;d.style.cssText='position:fixed;right:24px;top:98px;z-index:250;background:#14271d;color:#fff;padding:11px 14px;border-radius:11px;font:600 10px DM Sans;box-shadow:0 15px 35px #17332630;animation:slideUp .3s both';document.body.appendChild(d);setTimeout(()=>d.remove(),2200);
+}
+function showLocationResult(title,subtitle,name="",lat=null,lon=null){
+  const r=document.getElementById("locationResult");
+  r.style.display="block";
+  const has=name && lat!==null;
+  r.innerHTML=`
+  <div style="padding:16px;background:#fff;border:1px solid #dce6df;border-radius:16px">
+    <div style="display:flex;align-items:flex-start;gap:12px">
+      <div class="locationPin">⌖</div>
+      <div style="flex:1"><div style="font-size:9px;letter-spacing:1.5px;color:#6e8176;font-weight:800">SELECTED LOCATION</div><h4 style="margin:4px 0;font-size:14px">${title}</h4><p style="margin:0;color:#758178;font-size:10px;line-height:1.55">${subtitle}</p>${name?`<div style="font-size:9px;color:#8a958e;margin-top:7px">${name}</div>`:""}</div>
+      ${has?`<span class="badge">LOCATION FOUND</span>`:""}
+    </div>
+    ${has?`<div style="margin-top:14px;padding-top:11px;border-top:1px solid #edf1ee"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-size:11px">Nearby parking</b><span style="font-size:9px;color:#4e9b6c">● Live demo status</span></div>
+      <div class="nearbyRow"><span><span class="availDot"></span> &nbsp;City Centre Parking</span><b style="font-size:10px;color:#397a58">12 spaces</b></div>
+      <div class="nearbyRow"><span><span class="availDot"></span> &nbsp;Green Zone Parking</span><b style="font-size:10px;color:#397a58">7 spaces</b></div>
+      <div class="nearbyRow"><span><span class="availDot"></span> &nbsp;SmartPark Garage</span><b style="font-size:10px;color:#397a58">4 spaces</b></div>
+      <button class="primary" style="margin-top:12px" onclick="showPage('book')">View & Book Available Parking →</button>
+    </div>`:""}
+  </div>`;
+}
+</script>
+
+
+</body></html>

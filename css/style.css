@@ -1,0 +1,697 @@
+:root {
+    --dark: #101a35;
+    --dark-light: #1c2b4d;
+    --green: #18c878;
+    --green-dark: #0b9b5b;
+    --text: #172033;
+    --muted: #667085;
+    --light: #f5f8fc;
+    --white: #ffffff;
+    --border: #e5eaf0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--white);
+    color: var(--text);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1180px;
+    margin: auto;
+}
+
+/* Navbar */
+
+.navbar {
+    height: 75px;
+    background: var(--dark);
+    color: white;
+    display: flex;
+    align-items: center;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo-icon {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: var(--green);
+    color: var(--dark);
+}
+
+.logo span span {
+    color: var(--green);
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    color: #c8d2e3;
+    font-size: 14px;
+}
+
+.nav-links a:hover,
+.login-link:hover {
+    color: var(--green);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    font-size: 14px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-small {
+    padding: 11px 18px;
+    background: var(--green);
+    color: var(--dark);
+}
+
+.btn-small:hover,
+.btn-primary:hover {
+    background: #45e493;
+    transform: translateY(-2px);
+}
+
+/* Hero */
+
+.hero {
+    padding: 100px 0;
+    min-height: 650px;
+    color: white;
+    background:
+        radial-gradient(circle at 80% 20%, rgba(24, 200, 120, 0.18), transparent 32%),
+        var(--dark);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.badge {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    padding: 9px 14px;
+    border: 1px solid #40506c;
+    border-radius: 30px;
+    color: #c9d3e3;
+    font-size: 12px;
+    margin-bottom: 23px;
+}
+
+.online-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+}
+
+.hero h1 {
+    max-width: 650px;
+    font-size: 62px;
+    line-height: 1.08;
+    letter-spacing: -2px;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero-text > p {
+    max-width: 530px;
+    color: #c2cce0;
+    line-height: 1.7;
+    font-size: 17px;
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn-primary {
+    padding: 15px 23px;
+    background: var(--green);
+    color: var(--dark);
+}
+
+.btn-outline {
+    padding: 14px 23px;
+    border: 1px solid #53627d;
+    color: white;
+}
+
+.btn-outline:hover {
+    color: var(--green);
+    border-color: var(--green);
+}
+
+.hero-stats {
+    display: flex;
+    gap: 42px;
+    margin-top: 60px;
+}
+
+.hero-stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.hero-stats strong {
+    font-size: 25px;
+}
+
+.hero-stats small {
+    color: #9aaac1;
+}
+
+/* Parking Card */
+
+.parking-visual {
+    min-height: 460px;
+    display: grid;
+    place-items: center;
+    position: relative;
+}
+
+.parking-card {
+    width: 410px;
+    max-width: 100%;
+    padding: 25px;
+    border-radius: 18px;
+    background: white;
+    color: var(--text);
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.32);
+}
+
+.parking-card-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.parking-card-header small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.parking-card-header h3 {
+    margin-top: 7px;
+    font-size: 17px;
+}
+
+.available-label {
+    height: fit-content;
+    padding: 7px 10px;
+    border-radius: 20px;
+    background: #e0faec;
+    color: var(--green-dark);
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.parking-info {
+    display: flex;
+    justify-content: space-between;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.parking-map {
+    padding: 18px;
+    margin: 20px 0;
+    border-radius: 12px;
+    background: #f2f6f9;
+}
+
+.map-label {
+    text-align: center;
+    color: #8896a8;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.slot-row {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+}
+
+.parking-slot {
+    width: 75px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border: 2px dashed;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.parking-slot.available {
+    color: var(--green-dark);
+    border-color: var(--green);
+    background: #e8fff3;
+}
+
+.parking-slot.occupied {
+    color: #df4646;
+    border-color: #f37d7d;
+    background: #fff0f0;
+}
+
+.parking-slot.reserved {
+    color: #c5840b;
+    border-color: #f1ba4d;
+    background: #fff8e7;
+}
+
+.road {
+    height: 42px;
+    display: grid;
+    place-items: center;
+    color: #a9b5c2;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.map-legend {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.map-legend span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.legend {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.available-bg {
+    background: var(--green);
+}
+
+.occupied-bg {
+    background: #f37d7d;
+}
+
+.reserved-bg {
+    background: #f1ba4d;
+}
+
+.card-button {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px;
+    margin-top: 22px;
+    border-radius: 8px;
+    background: var(--dark);
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.card-button:hover {
+    background: var(--green-dark);
+}
+
+/* Floating Cards */
+
+.floating-card {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 14px 17px;
+    border-radius: 12px;
+    background: white;
+    color: var(--text);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.floating-card div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.floating-card strong {
+    font-size: 12px;
+}
+
+.floating-card small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.top-card {
+    top: 15px;
+    right: -10px;
+}
+
+.bottom-card {
+    left: -25px;
+    bottom: 20px;
+}
+
+.status-circle {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 5px #d8fbea;
+}
+
+.check-icon {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #e0faec;
+    color: var(--green-dark);
+    font-weight: bold;
+}
+
+/* Sections */
+
+.section {
+    padding: 95px 0;
+}
+
+.section-heading {
+    max-width: 620px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.section-tag {
+    color: var(--green-dark);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+}
+
+.section-heading h2 {
+    margin: 13px 0;
+    font-size: 36px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* Features */
+
+.features {
+    background: var(--light);
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    padding: 28px 22px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: white;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(16, 26, 53, 0.12);
+}
+
+.feature-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    font-size: 24px;
+}
+
+.green-icon {
+    color: var(--green-dark);
+    background: #e4faef;
+}
+
+.blue-icon {
+    color: #4169c8;
+    background: #e8f0ff;
+}
+
+.purple-icon {
+    color: #8554d4;
+    background: #f1eaff;
+}
+
+.orange-icon {
+    color: #df8b24;
+    background: #fff0dc;
+}
+
+.feature-card h3 {
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Steps */
+
+.step-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.step-card {
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.step-number {
+    color: var(--green);
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 23px;
+}
+
+.step-card h3 {
+    margin-bottom: 12px;
+}
+
+.step-card p {
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* CTA */
+
+.cta-section {
+    padding: 20px 0 95px;
+}
+
+.cta-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding: 45px 50px;
+    border-radius: 18px;
+    background: #eafff3;
+}
+
+.cta-box h2 {
+    margin: 10px 0;
+    font-size: 30px;
+}
+
+.cta-box p {
+    color: var(--muted);
+}
+
+/* Footer */
+
+.footer {
+    padding: 28px 0;
+    background: var(--dark);
+    color: white;
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footer p,
+.footer a {
+    color: #9aaac1;
+    font-size: 12px;
+}
+
+.footer a {
+    margin-left: 18px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 950px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .parking-visual {
+        max-width: 500px;
+        margin: auto;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 650px) {
+    .navbar {
+        height: 68px;
+    }
+
+    .nav-links,
+    .nav-actions {
+        display: none;
+    }
+
+    .hero {
+        padding: 65px 0;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero-stats {
+        gap: 22px;
+    }
+
+    .hero-stats strong {
+        font-size: 20px;
+    }
+
+    .parking-slot {
+        width: 62px;
+        height: 45px;
+    }
+
+    .top-card {
+        right: 0;
+    }
+
+    .bottom-card {
+        left: 0;
+    }
+
+    .feature-grid,
+    .step-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 70px 0;
+    }
+
+    .section-heading h2 {
+        font-size: 29px;
+    }
+
+    .cta-box {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 30px 25px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
