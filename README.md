@@ -108,3 +108,32 @@ GitHub: [@jayzingre](https://github.com/jayzingre)
 ---
 
 ⭐ If you find this project interesting, consider giving the repository a star!
+
+
+---
+
+## 📸 Project Screenshots
+
+### 1. Home Page
+![Smart Parking Home Page](screenshots/01-home-page.png)
+
+### 2. Registration Page
+![Registration Page](screenshots/02-registration-page.png)
+
+### 3. User Dashboard
+![User Dashboard](screenshots/03-user-dashboard.png)
+
+### 4. Find Parking
+![Find Parking](screenshots/04-find-parking.png)
+
+### 5. Book a Slot
+![Book a Slot](screenshots/05-book-a-slot.png)
+
+### 6. Payment Page
+![Payment Page](screenshots/06-payment-page.png)
+
+### 7. Select Parking Slot
+![Select Parking Slot](screenshots/07-select-parking-slot.png)
+
+### 8. Sidebar Menu
+![Sidebar Menu](screenshots/08-sidebar-menu.png)
